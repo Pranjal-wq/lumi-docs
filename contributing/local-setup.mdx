@@ -1,0 +1,24 @@
+---
+title: "Local setup"
+description: "Run Lumi on your laptop."
+---
+
+<Note>Demo page: sample content for the hackathon.</Note>
+
+```bash
+git clone https://github.com/siddhant-pipeshub/lumi && cd lumi
+python3.12 -m venv .venv && . .venv/bin/activate
+pip install -e '.[dev]'
+docker run -d -p 6333:6333 qdrant/qdrant
+cp .env.example .env   # add your EMBEDDING_API_KEY from the team vault
+python -m lumi.ingest --source handbook
+uvicorn lumi.app:app --reload
+```
+
+Ask a question without Slack:
+
+```bash
+curl -s localhost:8000/healthz
+```
+
+Use a personal API key for the embeddings API, never the prod one.

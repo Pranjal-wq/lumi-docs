@@ -1,0 +1,16 @@
+---
+title: "Testing"
+description: "Run the tests before you open a PR."
+---
+
+<Note>Demo page: sample content for the hackathon.</Note>
+
+```bash
+pytest -q
+```
+
+The tests don't need a running Qdrant or the embeddings API: they use Qdrant's in-memory mode and a fake embedder
+that turns text into deterministic vectors.
+
+Add a test with every bug fix. If a fix touches ingestion, test it with a document big enough to need more than one
+chunk.

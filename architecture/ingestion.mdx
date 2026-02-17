@@ -1,0 +1,25 @@
+---
+title: "Ingestion"
+description: "How sources become searchable chunks in Qdrant."
+---
+
+Ingestion runs on `lumi-worker-1.prod.lumenfold.internal` with `python -m lumi.ingest --source <name>`.
+
+## Steps
+
+1. **Load.** Read every Markdown file of the source from `SOURCES_DIR/<source>/`.
+2. **Chunk.** Split each document at its headings, then into chunks of at most ~1,500 characters. Each chunk keeps its
+   section heading so answers read well on their own.
+3. **Embed.** Send the chunks to the embedding API, 64 texts per request.
+4. **Upsert.** Write the points to Qdrant in batches of **256 points** per request.
+
+## Why batches of 256
+
+Each point is a 768-float vector plus its payload (the chunk text and its metadata), about 12 KB as JSON. A batch of
+256 points is about 3 MB per request, well under Qdrant's 32 MB request limit, and big enough that the per-request
+overhead doesn't dominate. The batch size is `UPSERT_BATCH_SIZE`.
+
+## Point ids
+
+A point's id is a UUID derived from the `doc_id` and the chunk's position, so ingesting the same document again
+overwrites its points instead of adding duplicates.

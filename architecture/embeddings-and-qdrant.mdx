@@ -1,0 +1,26 @@
+---
+title: "Embeddings and Qdrant"
+description: "Which embedding model Lumi uses and how vectors are stored."
+---
+
+Lumi turns every chunk of every source, and every question, into a vector with the same embedding model, and finds
+answers by vector similarity in Qdrant.
+
+## The embedding model
+
+| | |
+|---|---|
+| Model | `bge-base-en-v1.5` |
+| Dimensions | **768** |
+| Provider | Tessellate, OpenAI-compatible API at `https://api.tessellate.example/v1/embeddings` |
+| Setting | `EMBEDDING_MODEL` (see [Configuration](/operations/configuration)) |
+
+Questions and chunks must be embedded with the same model: vectors from two models can't be compared.
+
+## Qdrant
+
+- Cluster: `qdrant-lumi.prod.lumenfold.internal:6333`, run by SRE.
+- Collection: `lumi_docs`, vector size 768, cosine distance.
+- One point per chunk. The payload holds `source`, `doc_id`, `title`, `url`, `heading`, `text` and `hash` (the document's content hash).
+
+The collection is created by the app on first start if it doesn't exist.
