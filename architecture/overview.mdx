@@ -1,0 +1,21 @@
+---
+title: "Architecture overview"
+description: "The pieces of Lumi and how a question becomes an answer."
+---
+
+<Note>Demo page: sample content for the hackathon.</Note>
+
+```
+Slack ──events──▶ lumi-api (FastAPI) ──embed──▶ Tessellate embeddings API
+                        │
+                        └──search──▶ Qdrant (qdrant-lumi.prod.lumenfold.internal)
+                                       ▲
+sources (Markdown) ──▶ lumi-worker (ingest) ──embed + upsert──┘
+```
+
+- **lumi-api** (`lumi-api-1`, `lumi-api-2`) receives Slack events, embeds the question and searches Qdrant.
+- **lumi-worker** (`lumi-worker-1`) runs ingestion: it chunks the sources, embeds the chunks and upserts them.
+- **Qdrant** stores one point per chunk: the vector plus the chunk's text, title and link. SRE runs the cluster.
+
+See [Embeddings and Qdrant](/architecture/embeddings-and-qdrant), [Ingestion](/architecture/ingestion) and
+[Search](/architecture/search).

@@ -1,0 +1,16 @@
+---
+title: "Deploys"
+description: "How Lumi gets to prod."
+---
+
+<Note>Demo page: sample content for the hackathon.</Note>
+
+- Merging to `main` in `lumi` builds the image `lumi:<sha>`.
+- The daily deploy (weekdays, ~09:30 IST) rolls it out to `lumi-api-1`, `lumi-api-2` and `lumi-worker-1`, one host at
+  a time. The API hosts drain Slack traffic before they restart.
+- Prod settings live in the deploy config, not in the `lumi` repo. SRE changes them; a change goes out with the next
+  deploy.
+
+## Rolling back
+
+Ask in `#lumi-dev` or page `@lumi-oncall`. SRE redeploys the previous image tag; this takes about five minutes.

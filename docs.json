@@ -1,0 +1,14 @@
+{
+  "$schema": "https://mintlify.com/docs.json",
+  "theme": "mint",
+  "name": "Lumi",
+  "colors": { "primary": "#5B4BDB", "light": "#8C80F0", "dark": "#3E31B0" },
+  "navigation": {
+    "groups": [
+      { "group": "Overview", "pages": ["introduction", "asking-lumi", "sources"] },
+      { "group": "Architecture", "pages": ["architecture/overview", "architecture/embeddings-and-qdrant", "architecture/ingestion", "architecture/search"] },
+      { "group": "Operations", "pages": ["operations/configuration", "operations/deploys"] },
+      { "group": "Contributing", "pages": ["contributing/local-setup", "contributing/testing"] }
+    ]
+  }
+}

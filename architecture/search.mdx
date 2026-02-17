@@ -1,0 +1,18 @@
+---
+title: "Search"
+description: "How Lumi picks the passages it answers with."
+---
+
+<Note>Demo page: sample content for the hackathon.</Note>
+
+1. Lumi embeds the question with the same model as the chunks.
+2. It asks Qdrant for the `SEARCH_TOP_K` (5) nearest chunks by cosine similarity.
+3. It drops chunks scoring below `SEARCH_MIN_SCORE` (0.55).
+4. It replies with the remaining passages, best first, each with its title and a link.
+
+If nothing is left after step 3, Lumi says it couldn't find an answer and suggests `#it-help` or `#people-team`.
+
+## Tuning
+
+`SEARCH_MIN_SCORE` trades wrong answers for "I don't know". We raised it from 0.45 after people got leave-policy
+answers to travel questions. Change it only with a few real questions to compare before and after.
