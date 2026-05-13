@@ -1,0 +1,19 @@
+---
+title: "Alerts"
+description: "What posts in #lumi-alerts and what to do about it."
+---
+
+<Note>Demo page: sample content for the hackathon.</Note>
+
+Alertmanager posts to `#lumi-alerts` as **Lumi Alerts**. Every alert names the host, the runbook and the owner
+(`@lumi-oncall`).
+
+| Alert | Fires when | First look |
+|---|---|---|
+| `LumiIngestFailed` | An ingest job (`reindex-nightly` or `import-full`) exits with an error | The `error:` line; re-run once if it's a timeout |
+| `LumiSearchErrors` | More than 2% of `/slack/events` return 5xx over 5 minutes | The `error:` line; Qdrant and Tessellate status |
+| `LumiSearchLatencyHigh` | p95 search latency above 3 s for 10 minutes | Qdrant node health, then Tessellate latency |
+
+A `[RESOLVED]` message follows when the alert clears, with how long it lasted.
+
+Reply in the alert's thread with what you found, so the next person sees it.

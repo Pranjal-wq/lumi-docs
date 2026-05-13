@@ -1,0 +1,41 @@
+---
+title: "Re-indexing"
+description: "The nightly incremental re-index, and full imports."
+---
+
+## Nightly re-index
+
+The `reindex-nightly` job runs at **02:00 IST** on `lumi-worker-1.prod.lumenfold.internal`, right after the export job
+has refreshed the sources. It is **incremental**: for each source it re-embeds only the documents whose content hash
+changed since the last run and deletes the points of documents that are gone. A typical night changes 300 to 1,500
+chunks.
+
+When it finishes it posts a summary in `#lumi-alerts`:
+
+```
+:large_green_circle: reindex-nightly OK · prod · host: lumi-worker-1.prod.lumenfold.internal
+sources: handbook 4 docs, runbooks 17 docs, it-help 3 docs, service-catalog 1 doc · 812 chunks upserted · 38m12s
+```
+
+If it fails, `LumiIngestFailed` fires instead (see [Alerts](/operations/alerts)). Lumi keeps answering from what is
+already in Qdrant; nothing is deleted before the new points are written.
+
+## Full import of one source
+
+When a source is replaced wholesale (for example People Operations publishes a new edition of the handbook), re-embed
+all of it on the worker:
+
+```bash
+python -m lumi.ingest --source handbook --full
+```
+
+`--full` ignores content hashes and re-embeds every document of the source. A full handbook import is several
+thousand chunks and takes 15 to 20 minutes. Post in `#lumi-dev` before you start one in working hours.
+
+## Re-running a failed night
+
+```bash
+python -m lumi.ingest --source <name>
+```
+
+Incremental runs are safe to repeat: point ids are stable, so a re-run overwrites instead of duplicating.

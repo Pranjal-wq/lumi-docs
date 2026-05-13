@@ -3,21 +3,30 @@ title: "Ingestion"
 description: "How sources become searchable chunks in Qdrant."
 ---
 
-Ingestion runs on `lumi-worker-1.prod.lumenfold.internal` with `python -m lumi.ingest --source <name>`.
+Ingestion runs on `lumi-worker-1.prod.lumenfold.internal` with `python -m lumi.ingest --source <name>`. The nightly
+job runs it for every source; see [Re-indexing](/operations/re-indexing).
 
 ## Steps
 
 1. **Load.** Read every Markdown file of the source from `SOURCES_DIR/<source>/`.
-2. **Chunk.** Split each document at its headings, then into chunks of at most ~1,500 characters. Each chunk keeps its
+2. **Skip unchanged documents.** Each document's SHA-256 content hash is compared with the `hash` stored on its
+   points. Unchanged documents are skipped, unless the run is `--full`. Documents that disappeared from the source
+   have their points deleted.
+3. **Chunk.** Split each document at its headings, then into chunks of at most ~1,500 characters. Each chunk keeps its
    section heading so answers read well on their own.
-3. **Embed.** Send the chunks to the embedding API, 64 texts per request.
-4. **Upsert.** Write the points to Qdrant in batches of **256 points** per request.
+4. **Embed.** Send the chunks to the embedding API, 64 texts per request.
+5. **Upsert.** Write the points to Qdrant in batches of **256 points** per request.
 
 ## Why batches of 256
 
 Each point is a 768-float vector plus its payload (the chunk text and its metadata), about 12 KB as JSON. A batch of
 256 points is about 3 MB per request, well under Qdrant's 32 MB request limit, and big enough that the per-request
 overhead doesn't dominate. The batch size is `UPSERT_BATCH_SIZE`.
+
+<Warning>
+Qdrant refuses any request bigger than 32 MB, and a full import of the handbook is several thousand chunks. Don't
+raise `UPSERT_BATCH_SIZE` without working out the request size of a full import, not just of a nightly run.
+</Warning>
 
 ## Point ids
 
