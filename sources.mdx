@@ -8,8 +8,9 @@ description: "Where Lumi's answers come from."
 | Source | What it holds | Owner |
 |---|---|---|
 | `handbook` | The employee handbook (policies, leave, benefits, travel, expenses), exported from the HR wiki | People Operations |
+| `runbooks` | SRE runbooks and on-call guides, exported from the SRE wiki | Site Reliability |
 
 Each source is a folder of Markdown files under `SOURCES_DIR` on the worker, one file per wiki page. The export job
-refreshes them every night before Lumi re-indexes.
+refreshes them every night before Lumi [re-indexes](/operations/re-indexing).
 
-More sources are planned: the SRE runbooks and IT's how-tos.
+Runbook answers link to the wiki page, so on-call can jump straight to the full runbook.
