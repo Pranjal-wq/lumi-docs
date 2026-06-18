@@ -7,7 +7,7 @@
     "groups": [
       { "group": "Overview", "pages": ["introduction", "asking-lumi", "sources"] },
       { "group": "Architecture", "pages": ["architecture/overview", "architecture/embeddings-and-qdrant", "architecture/ingestion", "architecture/search"] },
-      { "group": "Operations", "pages": ["operations/configuration", "operations/deploys", "operations/re-indexing", "operations/alerts"] },
+      { "group": "Operations", "pages": ["operations/configuration", "operations/deploys", "operations/re-indexing", "operations/alerts", "operations/on-call"] },
       { "group": "Contributing", "pages": ["contributing/local-setup", "contributing/testing"] }
     ]
   }

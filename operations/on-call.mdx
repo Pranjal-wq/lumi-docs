@@ -1,0 +1,19 @@
+---
+title: "On-call"
+description: "Who answers when Lumi breaks."
+---
+
+<Note>Demo page: sample content for the hackathon.</Note>
+
+- **Lumi itself** (the app, ingestion, answers): Data and ML, `@lumi-oncall`, weekly rotation, Monday 10:00 IST
+  handover.
+- **The Qdrant cluster** (`qdrant-lumi`): SRE on-call.
+- **The embeddings API**: Tessellate's status page, then their support address in the team vault.
+
+The full on-call guide, with the rota and escalation, is on the SRE wiki: **"Lumi on-call guide"**.
+
+## When Lumi stops answering
+
+1. Check `#lumi-alerts` for `LumiSearchErrors` and read its `error:` line.
+2. Post in `#lumi-dev` that you're on it, so people stop pinging individually.
+3. Roll back the last deploy if it started right after one (see [Deploys](/operations/deploys)).
