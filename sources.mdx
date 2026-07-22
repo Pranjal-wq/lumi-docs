@@ -9,8 +9,10 @@ description: "Where Lumi's answers come from."
 |---|---|---|
 | `handbook` | The employee handbook (policies, leave, benefits, travel, expenses), exported from the HR wiki | People Operations |
 | `runbooks` | SRE runbooks and on-call guides, exported from the SRE wiki | Site Reliability |
+| `it-help` | IT how-tos: VPN, laptops, SSO, printers, access requests | IT Operations |
+| `service-catalog` | Every service, its owning team and its on-call alias ("who owns billing-api?") | Site Reliability |
 
-Each source is a folder of Markdown files under `SOURCES_DIR` on the worker, one file per wiki page. The export job
+Each source is a folder of Markdown files under `SOURCES_DIR` on the worker, one file per page. The export job
 refreshes them every night before Lumi [re-indexes](/operations/re-indexing).
 
-Runbook answers link to the wiki page, so on-call can jump straight to the full runbook.
+To add one, see [Adding a source](/contributing/adding-a-source).

@@ -5,10 +5,10 @@
   "colors": { "primary": "#5B4BDB", "light": "#8C80F0", "dark": "#3E31B0" },
   "navigation": {
     "groups": [
-      { "group": "Overview", "pages": ["introduction", "asking-lumi", "sources"] },
+      { "group": "Overview", "pages": ["introduction", "asking-lumi", "sources", "faq"] },
       { "group": "Architecture", "pages": ["architecture/overview", "architecture/embeddings-and-qdrant", "architecture/ingestion", "architecture/search"] },
       { "group": "Operations", "pages": ["operations/configuration", "operations/deploys", "operations/re-indexing", "operations/alerts", "operations/on-call"] },
-      { "group": "Contributing", "pages": ["contributing/local-setup", "contributing/testing"] }
+      { "group": "Contributing", "pages": ["contributing/local-setup", "contributing/testing", "contributing/adding-a-source"] }
     ]
   }
 }
