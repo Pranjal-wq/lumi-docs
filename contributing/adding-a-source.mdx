@@ -1,0 +1,15 @@
+---
+title: "Adding a source"
+description: "Make a new set of pages searchable by Lumi."
+---
+
+<Note>Demo page: sample content for the hackathon.</Note>
+
+1. **Agree an owner.** Every source has a team that keeps it correct. Lumi answers with whatever the pages say.
+2. **Export to Markdown.** Add the export to the nightly export job so the pages land in
+   `SOURCES_DIR/<source>/`, one `.md` file per page, with the page URL on the first line as `<!-- url: ... -->`.
+3. **Register the source** in `lumi/sources.py` (`SOURCES`), with its display name.
+4. **Import it once** on the worker: `python -m lumi.ingest --source <source> --full`.
+5. **Add it to** [Sources](/sources) and to the nightly job's source list.
+
+Ask a few real questions in `#ask-lumi` afterwards and check the answers link to the right pages.
