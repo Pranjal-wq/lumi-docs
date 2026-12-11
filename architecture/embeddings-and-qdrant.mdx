@@ -15,11 +15,20 @@ answers by vector similarity in Qdrant.
 | Provider | Tessellate, OpenAI-compatible API at `https://api.tessellate.example/v1/embeddings` |
 | Setting | `EMBEDDING_MODEL` (see [Configuration](/operations/configuration)) |
 
+The models Lumi can run are listed in `MODELS` in `lumi/embeddings.py`; any other value of `EMBEDDING_MODEL` is
+refused. Prod has been set to `bge-m3`, which needs the [migration](#changing-the-embedding-model) below.
+
+| Supported model | Dimensions |
+|---|---|
+| `bge-base-en-v1.5` | 768 |
+| `bge-large-en-v1.5` | 1024 |
+| `bge-m3` | 1024 |
+
 Questions and chunks must be embedded with the same model: vectors from two models can't be compared, and Qdrant
 refuses a vector whose size doesn't match the collection's.
 
-The vector size is not a setting: the app takes it from the embedding model, and checks on start that the collection
-behind the alias has that size. (Until June 2026 it was hard-coded; see SRE-961.)
+The vector size is not a setting: the app takes it from the embedding model, and checks on start (app and ingestion) that the
+collection behind the alias has that size; if not, it refuses to start. (Until June 2026 it was hard-coded; see SRE-961.)
 
 ## Qdrant
 
@@ -32,4 +41,5 @@ behind the alias has that size. (Until June 2026 it was hard-coded; see SRE-961.
 ## Changing the embedding model
 
 Follow the SRE wiki runbook **"Re-embedding / changing the embedding model"**; never drop or recreate the live
-collection.
+collection. In short: run `EMBEDDING_MODEL=<new model> python -m lumi.migrate`, which builds the next collection and
+moves the alias, then deploy with the new `EMBEDDING_MODEL`.
